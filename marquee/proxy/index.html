@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    #counter {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    #counter::before {
+      content: "Counter: ";
+      font-weight: bold;
+      color: #181515;
+    }
+    #counter {
+      color: #007BFF;
+    }
+    #start, #decrease, #reset {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button {
+      margin: 0.5rem;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p id="counter">0</p>
+  </div>
+
+  <div>
+    <button id="start" onclick="increase()">Increase</button>
+    <button id="decrease" onclick="decrease()">Decrease</button>
+    <button id="reset" onclick="reset()">Reset</button>
+  </div>
+
+  <script>
+    let counter =0;
+
+    function increase() {
+      counter++;2
+      document.getElementById('counter').textContent = counter;
+    }
+    function decrease() {
+      counter--;
+      document.getElementById('counter').textContent = counter;
+    }
+    function reset() {
+      counter = 0;
+      document.getElementById('counter').textContent = counter;
+    }
+
+    // document.getElementById('start').addEventListener('click', () => {
+    //   counter++;
+    //   document.getElementById('counter').textContent = counter;
+    // });
+
+    // document.getElementById('decrease').addEventListener('click', () => {
+    //   document.getElementById('counter').textContent = --counter;
+    // });
+
+    // document.getElementById('reset').addEventListener('click', () => {
+    //   counter = 0;
+    //   document.getElementById('counter').textContent = counter;
+    // });
+  </script>
+</body>
+
+</html>
