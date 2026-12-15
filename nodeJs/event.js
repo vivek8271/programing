@@ -14,7 +14,6 @@
 
 //  Stream
 
-
 const fs = require('fs');
 
 // const readableStream = fs.createReadStream("index.txt", "utf-8");
@@ -315,20 +314,34 @@ const crypto = require("crypto");
 // const isValidSignature = verifySignature(message, key, signature);
 // console.log("Is valid signature:", isValidSignature);
 
-const stream = require("stream");
-// const fs = require("fs");
-const readableStream = fs.createReadStream("index.txt", {
-        encoding: "utf-8",
-        highWaterMark: 64 * 1024
-})
+// const stream = require("stream");
+// // const fs = require("fs");
+// const readableStream = fs.createReadStream("index.txt", {
+//         encoding: "utf-8",
+//         highWaterMark: 64 * 1024
+// })
 
-readableStream.on("data", (chunk) => {
-        const binaryString = chunk.replace(/\s+/g, "");
-        const bytes = binaryString.match(/.{1,8}/g);
+// readableStream.on("data", (chunk) => {
+//         const binaryString = chunk.replace(/\s+/g, "");
+//         const bytes = binaryString.match(/.{1,8}/g);
 
-        if (bytes) {
-                const buffer = Buffer.from(bytes.map(b => parseInt(b, 2)));
-                console.log(buffer.toString("utf-8"));
-        }
+//         if (bytes) {
+//                 const buffer = Buffer.from(bytes.map(b => parseInt(b, 2)));
+//                 console.log(buffer.toString("utf-8"));
+//         }
         // console.log(chunk)
-})
+// })
+
+// read
+const data = fs.readFileSync("buffer.txt", "utf-8")
+console.log("file data: ", data)
+
+// create file
+fs.writeFileSync("demo.txt", "testing file operation", "utf-8")
+console.log("file Created")
+
+// append
+fs.appendFileSync("demo.txt", "using node js", "utf-8")
+
+// const data = fs.readdirSync(".")
+// console.log(data)
