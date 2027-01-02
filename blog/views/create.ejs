@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to the Create Page</h1>
+    <h2><a href="/home">Home</a></h2>
+    <form action="/create" method="POST">
+        <input type="text" name ="name" placeholder="Name">
+        <input type="text" name="title" placeholder="Title">
+        <textarea name="content" placeholder="Content"></textarea>
+        <button type="submit">Create</button>
+    </form>
+
+    <hr>
+    <h1>Posts</h1>
+        <% if(data.length > 0){ %>
+            <% data.forEach(post => { %>
+                <div>
+                    <h3>Post ID: <%= post.id %></h3>
+                    <h2>Title: <%= post.title %></h2>
+                    <p>Content: <%= post.content %></p>
+                    <p>By: <%= post.name %></p>
+                </div>
+            <% }); %>
+        <% }else{ %>
+            <p>No posts available.</p>
+        <% } %>
+    <hr>
+
+    <script>
+        const form = document.querySelector('form');
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try{
+                const response = await fetch('/create', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if(response.ok){
+                    alert('Post created successfully!');
+                    form.reset();
+                }else{
+                    alert('Failed to create post.');
+                }
+            }catch (error){
+                console.error('Error:', error);
+                alert('An error occurred while creating the post.');
+            }
+        });
+
+        
+    </script>
+</body>
+</html>
